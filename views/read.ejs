@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <div class="w-full min-h-screen bg-zinc-900 text-white p-10">
+
+        <a
+            href="/"
+            style="text-decoration:none;"
+            class="text-yellow-500 text-4xl"
+        >
+            Back to HomeScreen 🖥️
+        </a>
+
+        <h1 class="text-4xl mt-10 mb-8">
+            All Users
+        </h1>
+
+        <% if(users.length > 0){ %>
+
+            <div style="
+                display:grid;
+                grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+                gap:25px;
+            ">
+
+                <% users.forEach(function(user){ %>
+
+                    <div style="
+                        background:#1f2937;
+                        padding:25px;
+                        border-radius:12px;
+                        border:1px solid #374151;
+                    ">
+
+                        <h2 style="
+                            margin-top:0;
+                            margin-bottom:25px;
+                            font-size:28px;
+                        ">
+                            <%= user.name %>
+                        </h2>
+
+                        <p style="margin-bottom:15px;">
+                            <strong>Quantity:</strong> <%= user.quantity %>
+                        </p>
+
+                        <p style="margin-bottom:15px;">
+                            <strong>Author:</strong> <%= user.author %>
+                        </p>
+
+                        <p style="margin-bottom:15px;">
+                            <strong>Category:</strong> <%= user.category %>
+                        </p>
+
+                        <p style="margin-bottom:25px;">
+                            <strong>Price:</strong> ₹<%= user.price %>
+                        </p>
+
+                        <div style="
+                            display:flex;
+                            gap:12px;
+                        ">
+
+                            <a
+                                href="/edit/<%= user._id %>"
+                                style="
+                                    text-decoration:none;
+                                    background:#2563eb;
+                                    color:white;
+                                    padding:10px 16px;
+                                    border-radius:6px;
+                                "
+                            >
+                                Edit User
+                            </a>
+
+                            <a
+                                href="/delete/<%= user._id %>"
+                                style="
+                                    text-decoration:none;
+                                    background:#dc2626;
+                                    color:white;
+                                    padding:10px 16px;
+                                    border-radius:6px;
+                                "
+                            >
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <h2 class="text-zinc-500">
+                No Users Found
+            </h2>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+</head>
+<body style="
+    margin:0;
+    background:#18181b;
+    font-family:Arial, Helvetica, sans-serif;
+">
+
+    <div style="
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    ">
+
+        <div style="
+            width:550px;
+            background:#27272a;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 0 15px rgba(0,0,0,0.3);
+        ">
+
+            <h1 style="
+                color:white;
+                margin-top:0;
+                margin-bottom:25px;
+            ">
+                Edit User
+            </h1>
+
+            <form action="/update/<%= user._id %>" method="post">
+
+                <label style="color:#d4d4d8;">Book name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="<%= user.name %>"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        margin-top:8px;
+                        margin-bottom:18px;
+                        border:none;
+                        border-radius:6px;
+                        background:#3f3f46;
+                        color:white;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <label style="color:#d4d4d8;">Quantity</label>
+                <input
+                    type="text"
+                    name="quantity"
+                    value="<%= user.quantity %>"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        margin-top:8px;
+                        margin-bottom:18px;
+                        border:none;
+                        border-radius:6px;
+                        background:#3f3f46;
+                        color:white;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <label style="color:#d4d4d8;">Author</label>
+                <input
+                    type="text"
+                    name="author"
+                    value="<%= user.author %>"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        margin-top:8px;
+                        margin-bottom:18px;
+                        border:none;
+                        border-radius:6px;
+                        background:#3f3f46;
+                        color:white;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <label style="color:#d4d4d8;">Category</label>
+                <input
+                    type="text"
+                    name="category"
+                    value="<%= user.category %>"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        margin-top:8px;
+                        margin-bottom:18px;
+                        border:none;
+                        border-radius:6px;
+                        background:#3f3f46;
+                        color:white;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <label style="color:#d4d4d8;">Price</label>
+                <input
+                    type="text"
+                    name="price"
+                    value="<%= user.price %>"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        margin-top:8px;
+                        margin-bottom:25px;
+                        border:none;
+                        border-radius:6px;
+                        background:#3f3f46;
+                        color:white;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <button
+                    type="submit"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        background:#2563eb;
+                        color:white;
+                        border:none;
+                        border-radius:6px;
+                        font-size:16px;
+                        cursor:pointer;
+                    "
+                >
+                    Update User
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
